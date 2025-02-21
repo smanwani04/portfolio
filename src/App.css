@@ -1,6 +1,8 @@
+
 .App {
   text-align: left;
-  padding: 20px;  
+  padding-left: 146px;
+  padding-top: 80px;
 }
 
 .App-logo {
@@ -38,11 +40,3 @@
   }
 }
 
-.my-accordion-wrapper {
-  font-weight: bold;
-  border: 1px solid #000;
-  padding: 10px;  
-}
-#thisone .accordion-item__title {
-  font-weight: bold;
-}
