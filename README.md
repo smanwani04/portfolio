@@ -1,46 +1,104 @@
-# Getting Started with Create React App
+## Acne & Skin Companion App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is an **all‑in‑one acne and skincare companion**. It focuses on:
 
-## Available Scripts
+- **Personalized routines** with hormone‑aware context
+- **Ingredient checking** and interaction warnings across your whole routine
+- **Skin analysis over time** to estimate whether products are working
+- **Dermatologist discovery** with filters for location, telehealth, and specialties
+- A **free tier** plus **brand‑sponsored featured products** that only appear when they meet quality thresholds
 
-In the project directory, you can run:
+It is currently implemented as a **responsive web app** using React and Bootstrap, designed to mirror a mobile app experience.
 
-### `yarn start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Core Personas (Prioritized)
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### 1. Hormonal Acne Student / Young Professional (Primary)
 
-### `yarn test`
+- **Goals**: Clear acne while balancing budget and busy schedule.
+- **Needs from the app**:
+  - Understand how breakouts relate to cycle phases or hormonal conditions.
+  - Avoid harsh ingredient combinations that make purging or irritation worse.
+  - Simple, clear recommendations (\"keep\", \"adjust\", or \"stop\" a product).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 2. Sensitive‑Skin Professional (Primary)
 
-### `yarn build`
+- **Goals**: Keep skin calm and presentable for work; avoid flare‑ups.
+- **Needs from the app**:
+  - Ingredient breakdowns that clearly flag fragrance, drying alcohols, and known irritants.
+  - Suggestions for gentler alternatives when a product looks risky.
+  - Confidence that sponsored products still respect a high safety/quality bar.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Evidence‑Focused Skincare Enthusiast (Secondary)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **Goals**: See real trends over time, not just vibes.
+- **Needs from the app**:
+  - Logs of skin metrics and photos over weeks.
+  - Product‑by‑product verdicts (likely helping / neutral / possibly worsening).
+  - The ability to compare routines and experiment in a structured way.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Dermatologists/clinics are treated as a **partner persona** for lead generation and education in later phases.
 
-### `yarn eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Onboarding Flow & Consent
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The onboarding flow is designed to be **fast**, **empathetic**, and **transparent about data use**.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+1. **Welcome & Privacy Snapshot**
+   - Plain‑language summary of what the app does and does *not* do (no diagnosis, does not replace a dermatologist).
+   - Link to full privacy policy.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+2. **High‑Level Goals**
+   - Multi‑select: acne, dark spots/PIH, redness, sensitivity, oiliness, dryness, texture.
+   - Optional free‑text note (e.g., “I’m on isotretinoin”, “history of eczema”).
 
-## Learn More
+3. **Skin Profile**
+   - Skin type: oily, dry, combination, normal, sensitive.
+   - Fitzpatrick type (I–VI) with simple photo/description examples.
+   - Sensitivity slider (low → high) and known conditions (acne, rosacea, eczema, etc.).
+   - Known allergies or ingredients to avoid (e.g., lanolin, fragrance).
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+4. **Hormone Context (Optional, Explicit Consent)**
+   - Clear explanation: why cycle data is helpful and how it’s stored/used.
+   - Yes/No consent toggle to enable hormone‑aware insights.
+   - If **Yes**:
+     - Average cycle length and period length.
+     - Period regularity (regular / somewhat irregular / very irregular).
+     - Optional: contraception type, diagnosed conditions (e.g., PCOS).
+   - If **No**:
+     - Skip all hormone questions and related insights.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+5. **Current Routine Snapshot**
+   - Quick questions:
+     - Do you already use: cleanser / treatment / moisturizer / SPF? (Yes/No per step).
+     - Option to list 1–3 current products per step now, or skip and add later.
+   - For users who add products here:
+     - Simple search/manual entry with ingredient‑list paste option.
+     - Immediate ingredient flags for obvious issues (e.g., heavy fragrance + very sensitive profile).
+
+6. **Consent Summary & Settings**
+   - Short recap of:
+     - What data is stored (profile, logs, optional hormone/medical context).
+     - Where to change or delete this data later (Profile → Privacy).
+   - Explicit confirmation checkbox: \"I understand this app does not provide medical diagnosis and I should see a dermatologist for medical concerns.\"
+
+7. **First Home Screen**
+   - Shows:
+     - A gentle starting recommendation (e.g., “Focus on consistency with a simple routine for 4 weeks”).
+     - Prompt to log today’s skin status.
+     - Shortcut to \"Find a dermatologist\".
+
+---
+
+## Running the App
+
+In the project directory:
+
+- **`yarn start`** – run the app in development at `http://localhost:3000`.
+- **`yarn build`** – build an optimized production bundle.
+- **`yarn test`** – run the test runner.
+
+This project uses **Create React App** with TypeScript and **React Bootstrap** for UI components.
+

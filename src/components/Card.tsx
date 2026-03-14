@@ -1,6 +1,6 @@
 import Card from 'react-bootstrap/Card';
 
-function TextExample() {
+function CardExample() {
   return (
     <Card border="light" style={{ width: '600px', padding: '32px' }}>
       <Card.Body>
@@ -14,4 +14,4 @@ function TextExample() {
   );
 }
 
-export default TextExample;
+export default CardExample;  

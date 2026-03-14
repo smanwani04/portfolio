@@ -1,19 +1,44 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
-import TextExample from './components/Card';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css';
+import Container from 'react-bootstrap/Container';
+import { TopNav } from './components/layout/TopNav';
+import { BottomNav } from './components/layout/BottomNav';
+import { AppStateProvider, useAppState } from './context/AppStateContext';
+import { HomePage } from './pages/HomePage';
+import { RoutinePage } from './pages/RoutinePage';
+import { AnalyzePage } from './pages/AnalyzePage';
+import { ExplorePage } from './pages/ExplorePage';
+import { ProfilePage } from './pages/ProfilePage';
 
+const AppShell: React.FC = () => {
+  const { activeTab } = useAppState();
 
+  let content: React.ReactNode = null;
+  if (activeTab === 'home') content = <HomePage />;
+  if (activeTab === 'routine') content = <RoutinePage />;
+  if (activeTab === 'analyze') content = <AnalyzePage />;
+  if (activeTab === 'explore') content = <ExplorePage />;
+  if (activeTab === 'profile') content = <ProfilePage />;
 
-function App() {
   return (
-    <div className="App" style={{ backgroundColor: '#f0f0f2', minHeight: '100vh' }}>
-      <div>
-        <TextExample/>
-      </div>
+    <div className="App">
+      <TopNav />
+      <Container className="app-content">
+        {content}
+      </Container>
+      <BottomNav />
     </div>
   );
-}
+};
+
+const App: React.FC = () => {
+  return (
+    <AppStateProvider>
+      <AppShell />
+    </AppStateProvider>
+  );
+};
 
 export default App;
+
